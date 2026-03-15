@@ -1,0 +1,24 @@
+; BIND db file for example.com
+example.com.   1D       IN      SOA     ns1.websupport.cz.     admin.websupport.cz. (
+                        2024010101; serial number
+                        7200; Refresh
+                        2048; Retry
+                        1048576; Expire
+                        2560; Min TTL
+            )
+
+
+
+@  3600  IN  NS   ns1.websupport.cz.
+@  3600  IN  NS   ns2.websupport.cz.
+@  3600  IN  NS   ns3.websupport.eu.
+@  300  IN  A   93.184.216.34
+www  300  IN  A   93.184.216.34
+mail  300  IN  A   93.184.216.35
+@  300  IN  AAAA   2001:0db8:85a3:0000:0000:8a2e:0370:7334
+@  300  IN  MX   10    mail.example.com.
+@  300  IN  MX   20    mail2.example.com.
+@  300  IN  TXT   "v=spf1 a mx -all"
+_dmarc  300  IN  TXT   "v=DMARC1; p=none; rua=mailto:dmarc@example.com"
+blog  300  IN  CNAME   example.com.
+shop  300  IN  CNAME   myshop.provider.com.
